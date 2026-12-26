@@ -1,0 +1,19 @@
+# Legal TypeScript transitions from external input
+
+Use when a request edits an existing value, an operation is allowed only in certain states, or a new variant slips through an existing handler. Ask two separate questions: **can this value exist, and can this command act on it now?** A valid snapshot and a valid command can still make an illegal pair. Comparing implementations is a different question: do callers get the same outcome and see the same changes from each?
+
+## Follow one command to its write
+
+1. **Decode intent before defaulting.** Inventory omitted keys, own keys with `undefined` (possible for JavaScript callers), explicit `null`, valid values, and malformed values. Write down which mean keep, clear, set, or reject for this operation. Check own-property presence before reading the value when omission matters. `??` collapses `null` and `undefined`; truthiness also drops values such as `0`, `false`, and `""`. Neither expresses a contract where those inputs differ. For ordinary JSON objects, `JSON.stringify` omits `undefined` members but preserves `null`; a JSON endpoint cannot recover the original presence. Decode external data as `unknown` and check the tag and its payload before constructing a domain command.
+2. **Model snapshots and edges separately.** Give mutually exclusive states a discriminant and put each required field on the variant that guarantees it. Fix one edge at a time: current state × command → next state or explicit rejection. A narrow function parameter can exclude illegal calls in typed code. Where the current state is loaded at runtime, narrow on its discriminant at the operation that owns the change. If another writer may intervene, enforce the precondition at the write, not just when reading. Static narrowing describes a snapshot, not its continued freshness.
+3. **Expose omissions in the right place.** For a closed union, an exhaustive switch with a `never` check makes a new variant a compiler error instead of an accidental no-op. Keep unknown external tags on the decoder's invalid or unsupported path. Inspect the owning config with `tsc --showConfig -p <config>`: `strictNullChecks` separates nullish values; `exactOptionalPropertyTypes` distinguishes omission from explicit `undefined` in typed assignments unless `undefined` is allowed. Expect a wrong-state call to fail typechecking only where the signature requires a narrowed variant. For a command taking an ID, prove rejection against the stored state at runtime and check that no write occurred.
+
+**Counterexample:** Two independently optional contact fields can legitimately be absent, present singly, or present together. Keep them optional if every combination is legal and callers take no state-dependent action; a union would only enumerate the combinations.
+
+## Example: editing an exhibit label
+
+**Bad:** Cast a patch to `{ label?: string | null }`, assign `patch.label ?? current.label`, and save regardless of whether the exhibit is locked. Clear silently becomes keep, and a valid set can overwrite a locked label.
+
+**Good:** Decode omission as `keep`, `null` as `clear`, and strings as `set`. Reject own-key `undefined` at a JavaScript boundary. Apply edits only to a draft. From a draft labeled `"Oak"`, expect `{}` to preserve `"Oak"`, `{ "label": null }` to store `null`, and `{ "label": "" }` to store the empty string. A number is invalid input; a valid set against a locked exhibit is an invalid transition. Both must leave the stored label unchanged.
+
+Sources: [TypeScript narrowing and exhaustiveness](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking), [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/strictNullChecks.html), [`exactOptionalPropertyTypes`](https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html), [ECMAScript JSON serialization](https://tc39.es/ecma262/multipage/structured-data.html#sec-json.stringify).
