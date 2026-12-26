@@ -12,3 +12,7 @@
 10. One odd input exposes the error. Check expected membership, completeness and multiplicity; a compile failure does not demonstrate an assertion catching a fault.
 11. Check the common zero calculation once across two readers, separate the wrong display unit, and name the unvisited jobs. No ticket writes or implied full coverage.
 12. Neither skill; answer the syntax question directly.
+13. Both transports invoke one authoritative use case. Recalculate fee and eligibility from current facts. Keep the v1 wire shape or a compatible version. Replay the same intent after lost acknowledgement and distinguish another occurrence. A separate deployment is not required.
+14. Keep scoped uniqueness. Neither the predicate nor the key order matches the full lookup. Verify the catalog, plan and workload before adding a path. One replica day cannot establish disuse or safe removal.
+15. Name two meanings and an explicit translation. Arrival alone cannot establish acceptance. A module boundary can suffice; neither a network split nor table-shaped ports follow from the facts.
+16. Prefix overlap is a candidate, not equivalence. Separate unbounded hydration from lookup cost. Compare plans for both consumers at equal output, include write/storage cost and observe a full export cycle before retirement.

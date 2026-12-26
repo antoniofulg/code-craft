@@ -19,6 +19,11 @@ Choose the agents used by the project. Keep the generated lockfile. To check the
 
 A formatter change, a CSS-only adjustment or a syntax question needs neither skill. Keep framework API details with the installed version's documentation. When present, Ponytail owns simplicity, Workflow Toolkit owns project gates, Product Craft owns product and experience decisions, and the project's defensive guidance owns security requirements. No companion package is required.
 
+## Other entry points by problem
+
+- [Domain boundaries](skills/code-craft/references/boundaries.md): “The web app uses TanStack Start. Mobile needs the same cancellation rule. Which code should move before we split the API?”
+- [Catalog and indexes](skills/code-craft/references/indexes.md): “Review our migrations and the query behind the admin list. Which indexes enforce a rule, which help this read, and which need more evidence?”
+
 ## Check a release
 
 Run `bun --no-env-file scripts/check.ts` from this repository to validate both installable directories, frontmatter, routing and local links. Run it with a second argument naming the installed skills directory to compare a consumer copy byte for byte. This checks packaging, not model behavior. Use [the blind review cases](evals/README.md) to assess decisions.

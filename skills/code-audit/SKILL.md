@@ -1,8 +1,8 @@
 ---
 name: code-audit
-description: Read-only engineering diagnosis of a flow, subsystem or application across reliability, data correctness, performance and test evidence. Consolidate findings by cause. Not a diff review, security assessment, product decision or automatic fix.
+description: Read-only engineering diagnosis of a flow, subsystem or application, including domain coupling, schema and index inventories, reliability, correctness, performance and test evidence. Consolidate findings by cause. Not a diff review, security assessment, product decision or automatic fix.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Code Audit
@@ -19,6 +19,7 @@ Prioritize a wrong irreversible result, lost work or broken daily task over clea
 
 1. State the contract, first authoritative decision and consequence of a mismatch. Use the matching [Code Craft question](../code-craft/SKILL.md#pick-the-question-that-decides-the-outcome) when installed. Otherwise trace the same invariant directly using the project's guidance and note the missing specialty.
 2. Compare stated behavior, executable path and proof. Check which version, actor and channel each describes. A retired contract can explain a discrepancy without justifying a code change. A test name does not establish its assertions; reading assertions does not establish a passing run.
+   For a [boundary review](../code-craft/references/boundaries.md), map which clients and jobs can change the same fact. For a [database inventory](../code-craft/references/indexes.md), distinguish declared metadata, the inspected catalog and actual workload evidence. Report candidates, not migration commands or automatic cleanup.
 3. Trace a witness and a near-miss. Look for protections in callers, constraints and downstream consumers. State which fact would overturn the claim. If a check needs a provider, destructive setup, customer data or production access, record the gap rather than testing there.
 4. For a broad review, repeat by remaining risk. Use [rounds](references/rounds.md) for division of work, coverage and convergence. Follow the host's delegation policy; a skill never selects a model, starts another CLI or expands authority.
 

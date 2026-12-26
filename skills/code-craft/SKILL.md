@@ -1,8 +1,8 @@
 ---
 name: code-craft
-description: Build or review a bounded change where correctness crosses a state, storage, async, UI or performance boundary. Select an observable invariant and its proof. Skip syntax help, visual styling and routine edits; use code-audit for a diagnostic campaign.
+description: Design domain boundaries, ports and adapters, or API extraction for web and mobile. Build or review a bounded change in state, storage, indexes, async work, UI or performance. Choose an invariant and its proof. Skip syntax, styling and routine edits; use code-audit for a diagnostic campaign.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Code Craft
@@ -17,11 +17,13 @@ Read the **one** matching reference first. Follow another only when evidence cro
 
 | Question | Reference |
 | --- | --- |
+| Where should a capability live as clients, providers or deployments change? | [Domain boundaries and API extraction](references/boundaries.md) |
 | Which rule must stay identical, and which look-alikes must evolve separately? | [Decision ownership](references/ownership.md) |
 | Can a boundary admit a state the next operation cannot interpret? | [States and contracts](references/states.md) |
 | Who stops work and releases each resource on early exit? | [Runtime lifetime](references/runtime.md) |
 | Where do competing writers actually decide the result? | [Persistence](references/persistence.md) |
 | What limits the rows, bytes and work behind one result? | [Read shape](references/reads.md) |
+| Does schema metadata support this workload, and is an index safe to change? | [Catalog and index review](references/indexes.md) |
 | Which request, navigation or mutation owns the value on screen? | [UI projection](references/projection.md) |
 | Did this intent already take effect, and how can we tell? | [Delivery and reconciliation](references/delivery.md) |
 | Which units, rounding point, clock and interval define the answer? | [Money and civil time](references/quantities.md) |
